@@ -210,3 +210,6 @@ export const clients = [
     logo: dropbox,
   },
 ];
+
+
+export const apiBaseUrl = "https://cc-backend.abirdey.tech"

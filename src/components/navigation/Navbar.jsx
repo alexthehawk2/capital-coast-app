@@ -67,9 +67,8 @@ const Navbar = () => {
           <Image src={menuIcon} alt="logo" className="mr-2 ham-icon" />
         </div>
         <ul
-          className={`text-white nav-item nav-menu ss:hidden ${
-            !isOpen ? "nav-hide" : ""
-          }`}
+          className={`text-white nav-item nav-menu ss:hidden ${!isOpen ? "nav-hide" : ""
+            }`}
         >
           {navItems.map((item, index) => {
             return item.name !== "Logout" ? (
@@ -94,7 +93,7 @@ const Navbar = () => {
         </ul>
         <div className=" w-[3.2rem] mr-[3rem] p-1 hidden ss:block">
           <div className="rounded-full h-[100%] text-white flex justify-center items-center bg-[#5D9C59] font-semibold">
-            {user[0].toUpperCase()}
+            {user[0]?.toUpperCase()}
           </div>
         </div>
       </nav>

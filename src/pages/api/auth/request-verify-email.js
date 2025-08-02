@@ -1,9 +1,10 @@
+import { apiBaseUrl } from "@/contents/staticContent";
 import axios from "axios";
 
 export default async function sendVerifyEmailHandler(req, res) {
   const endpoint =
     process.env.NODE_ENVIRONMENT === "production"
-      ? "https://65.2.166.175"
+      ? apiBaseUrl
       : "http://localhost:3001";
 
   const { email } = JSON.parse(Object.keys(req.body)[0]);
@@ -19,11 +20,12 @@ export default async function sendVerifyEmailHandler(req, res) {
       }
     );
     const data = response.data;
-    console.log(data);
+    // console.log(data);
     res.json(data);
   } catch (error) {
+    console.log('something went wrong');
     // Handle error
-    console.error(error);
+    console.error(error.response, '123');
     res.status(500).json({ error: "An error occurred" });
   }
 }

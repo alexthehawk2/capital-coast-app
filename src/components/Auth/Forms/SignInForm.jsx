@@ -46,7 +46,7 @@ const SignInForm = ({ setDisplayToaster }) => {
     postAPI(apiRoute, userData).then((res) => {
       try {
         if (res) {
-          if ((res.status = "500")) {
+          if ((res.status === "500")) {
             toggleToaster(res.message, setDisplayToaster);
             return;
           }

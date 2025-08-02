@@ -1,10 +1,11 @@
 import postAPI from "@/components/utilities/helpers/postApi";
+import { apiBaseUrl } from "@/contents/staticContent";
 import cookie from "cookie";
 export default function signupHandler(req, resp) {
   try {
     const endpoint =
       process.env.NODE_ENVIRONMENT === "production"
-        ? "https://65.2.166.175"
+        ? apiBaseUrl
         : "http://localhost:3001";
     const apiRoute = endpoint + "/api/auth/signup";
     postAPI(apiRoute, req.body).then((res) => {

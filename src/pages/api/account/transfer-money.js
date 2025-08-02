@@ -1,9 +1,10 @@
+import { apiBaseUrl } from "@/contents/staticContent";
 import axios from "axios";
 
 export default async function transferMoney(req, res) {
   const endpoint =
     process.env.NODE_ENVIRONMENT === "production"
-      ? "https://65.2.166.175"
+      ? apiBaseUrl
       : "http://localhost:3001";
 
   console.log(req.body);

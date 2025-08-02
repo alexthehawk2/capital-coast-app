@@ -1,10 +1,11 @@
+import { apiBaseUrl } from "@/contents/staticContent";
 import axios from "axios";
 import cookie from "cookie";
 
 export default async function updateProfileHandler(req, res) {
   const endpoint =
     process.env.NODE_ENVIRONMENT === "production"
-      ? "https://65.2.166.175"
+      ? apiBaseUrl
       : "http://localhost:3001";
 
   if (req.body.type === "profileChange") {

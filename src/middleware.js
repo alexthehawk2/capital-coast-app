@@ -35,8 +35,8 @@ export async function middleware(request) {
           response.headers.set(
             "Set-Cookie",
             "user=" +
-              JSON.stringify(payload) +
-              "; Path=/; SameSite=Strict; Secure max-age=3600"
+            JSON.stringify(payload) +
+            "; Path=/; SameSite=Strict; Secure max-age=3600"
           );
           return response;
         }
